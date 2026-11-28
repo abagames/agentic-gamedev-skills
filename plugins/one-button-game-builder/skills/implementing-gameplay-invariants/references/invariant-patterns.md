@@ -146,6 +146,25 @@ Validation:
 - Bad policies cannot keep the highest multiplier.
 - Score logs show multiplier growth tied to risky events.
 
+## Stacking and Self-Triggering Effects
+
+Problem: an effect feeds its own trigger, or copies add up until the decision it modified disappears.
+
+Implementation invariants:
+
+- What an effect produces cannot trigger it again without a limit on depth, count, or rate.
+- Each stacking quantity has a stated maximum.
+
+Patterns:
+
+- `source-gate`: only primary actions trigger the effect; its own output is tagged and cannot.
+- `chain-cap`: a chain stops after a fixed depth, or each link loses strength until it dies out.
+- `stack-cap`: copies past the maximum add nothing, or are no longer offered.
+
+Validation:
+
+- The densest reachable arrangement with the maximum copies terminates within the stated bound. A test that only shows the chain occurring does not cover this.
+
 ## Difficulty and Readability Bounds
 
 Problem: a fix beats a policy by making the game unreadable or excessively slow to validate.

@@ -1,6 +1,6 @@
 ---
 name: auditing-gameplay-implementation-coverage
-description: "Audits a stateful game's specification, phase/state machine, implementation, presentation, and tests for scenario-specific omissions such as one phase missing an input alias, one actor skipping a rule, a state change lacking HUD feedback, an event lacking audio, or a lifecycle boundary failing to reset or freeze state. Use when a game mostly works but may contain unimplemented sibling cases, inconsistent behavior across phases or actors, or important rules with no concrete probe; scope the audit to behavior surfaces changed or plausibly reached by a cross-cutting mechanic, to named high-risk surfaces before release, or to a family implicated by repeated forgotten-case bugs. Do not use for a small isolated change already covered by a direct distinguishing assertion, and do not expand into unrelated behavior surfaces. Not for localizing an already-reproduced semantic divergence, validating an existing patch, measuring balance, or proving exhaustive correctness."
+description: "Audits a stateful game's spec, implementation, presentation, and tests for missing members of behavior families, such as a phase lacking an input alias, an actor skipping a rule, an event without audio, or a boundary that fails to reset state. Use after a cross-cutting change, before release on named high-risk families, or when a forgotten-case bug suggests unhandled siblings. Not for a small change covered by a direct assertion, an already-reproduced divergence, patch validation, or balance."
 ---
 
 # Auditing Gameplay Implementation Coverage
@@ -21,8 +21,9 @@ ledger of obligations and their status, not a repair.
 - A change or a cross-cutting mechanic plausibly reaches several behavior surfaces, and only some
   of them were updated.
 - Named high-risk families need inspection before a release.
-- Repeated forgotten-case bugs point at one family — input aliases, actor variants, save fields —
-  and the question is how many more members are missing.
+- Forgotten-case bugs point at one family — input aliases, actor variants, save fields — and the
+  question is how many more members are missing. One bug is enough when its siblings share the same
+  kind of condition (the moment a set of achievements is judged); audit that set only.
 
 ## When Not to Use
 

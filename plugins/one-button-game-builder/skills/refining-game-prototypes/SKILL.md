@@ -1,6 +1,6 @@
 ---
 name: refining-game-prototypes
-description: "Drives a first playable game build through a staged refinement loop — structure, difficulty and progression, presentation, cleanup — by answering measurable questions about what play consists of, running scheduled blind-spot checks, applying one fix at a time without waiting for a reviewer, and keeping a revision log. Use when a game runs and passes its own tests but has only been judged by its author; when asked to polish, tune, or finish a prototype autonomously; when a reviewer keeps supplying the same kinds of observation (monotonous, too easy, a mechanic that changes nothing, an unfair death, an unreadable display); or when a person's play session — replays, flagged moments, notes, proposals — must be turned into findings, design decisions, and questions. Not for inventing the concept, a single reported bug, or taste decisions such as art style or musical genre."
+description: "Drives a playable game build through staged refinement of structure, difficulty, presentation, and cleanup, choosing and verifying one fix at a time without waiting for a reviewer. Use when asked to polish, tune, or finish a prototype autonomously; when a build passes its tests but only its author has judged it; when reviews keep raising similar complaints; or when a play session (replays, notes, proposals) must become findings and design decisions. Not for inventing the concept, a single reported bug, or taste decisions."
 ---
 
 # Refining Game Prototypes
@@ -96,11 +96,8 @@ the old answer forward.
 | 3. Presentation | The screen and sound report what the rules do |
 | 4. Cleanup | Nothing fails for a reason the player cannot see |
 
-Each stage exits as in step 7. Questions are conditional on the game, and the conditions are
-independent: boundary checks apply wherever play has round or wave boundaries, finite or endless;
-fairness after a return applies wherever the player can be taken out of play, with or without a
-lives economy; a defined end is asked only of a run meant to end, and an intended endless score
-attack is checked for what it promises instead (pressure that keeps rising, or a stated plateau).
+Each stage exits as in step 7. A question applies only when its condition in `stage-checks.md` holds; an
+endless game is checked for what it promises, not for a missing end.
 
 Stage 1 comes first because presentation spent on a mechanic that is later removed is wasted, and
 because a difficulty curve tuned on the wrong core has to be redone.
@@ -213,11 +210,8 @@ feel, and sound, each tied to a moment in a run. No general questions.
   is merely absent, instead of because a question came back `no`. The blind-spot schedule is the
   only exception, and only at its own points and tiers: a heavy check after every change, or one
   that enumerates every combination, is this failure too.
-- **Skipping the schedule.** Leaving a blind-spot check out because no finding called for it.
-- **Dropping a proposal.** Discarding a person's idea because no stage check matches it.
 - **Imposing a structure.** Adding rounds, an ending, or a lives economy to a game whose intent is
   an endless or single-screen experience, because the checks mention them.
-- **Silent reverts.** A tried-and-removed feature left out of the log, then proposed again.
 - **Recording instead of deciding.** A measured weakness listed in the report, stage after stage,
   with neither a repair attempt nor a concrete candidate comparison justifying an early stop.
 - **Stale fairness.** A rule changed in response to a report, and the earlier answer to "are

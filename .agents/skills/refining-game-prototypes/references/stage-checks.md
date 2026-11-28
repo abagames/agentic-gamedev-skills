@@ -47,7 +47,7 @@ heard in other projects, phrased generally; they are not features this game shou
 |---|---|---|
 | Does the core interaction supply most of the score, and a fair share of the actions? | Action share and score share per mechanic, per ladder rung | "The main mechanic hardly ever happens." |
 | Is the play space the design intends actually used? | Share of time per named region | "I never go to that part of the screen." |
-| Is every threat a real danger? | Fires and hits per threat per minute; any threat with hits near zero | "Nothing ever attacks me." |
+| Is every threat a real danger? | Per kind of threat: fires and hits per minute, and how often it acts before it is removed; on a person's replays where they exist, otherwise under strong play with the strongest build it meets. Flag any kind with hits near zero that also never moves the player | "Nothing ever attacks me." |
 | Is the primary threat present when the design says it should be? | Longest stretch with no primary threat, outside designed lulls | "Sometimes the opposition just isn't there." |
 | *(goal)* Is stalling an intended trade, or free? | Per-round and whole-run score of stalling against prompt play; whether the gain is capped, what waiting risks, and whether it stays best across skill levels. Stalling that scores more is a defect only when it is uncapped or costs nothing the player cares about | "Waiting until the last moment scores best." |
 | *(goal)* Is the goal required? | A survive-only policy must not reach the success state | "You can finish without doing the thing." |
@@ -64,7 +64,10 @@ heard in other projects, phrased generally; they are not features this game shou
 
 A variation that fails a *(variants)* row is handled by decision rule 2. A threat that fails its
 row is first examined for whether it should exist at all; if it should, make it constrain the core
-action with a warning the player can read. Do not answer it by adding another threat.
+action with a warning the player can read. Do not answer it by adding another threat. Acting before removal
+is a diagnostic, not the bar: a threat made invulnerable until it acts scores perfectly and may still
+change nothing. Judge the repair by hits or by where the player goes, and by whether its rule can be read
+from the screen.
 
 For fairness, distinguish an unintended forced penalty from an intended tradeoff and a consequence
 of an earlier avoidable mistake. A late replay window with no escape does not by itself show
@@ -88,7 +91,9 @@ is not a defect merely because it cannot be avoided after choosing the action.
 | Do rates hold at double the seed count? | Re-run of the figure being used as a target | (None; this is the check on the other answers.) |
 
 Calibration status goes in the report: `calibrated on <build>` (with the person and session each
-rung was fitted to), `fitted on outcome only`, or `uncalibrated`.
+rung was fitted to), `fitted on outcome only`, or `uncalibrated`. Add `bracketed from below only` when
+the person is above every rung (policy figures are then lower bounds), and `accepted by the person` when
+they judged the difficulty right without a fit. Neither is a calibration.
 
 ## Stage 3: Presentation
 
@@ -114,7 +119,7 @@ rung was fitted to), `fitted on outcome only`, or `uncalibrated`.
 |---|---|---|
 | *(rounds)* Are hazards and their effects gone at each boundary? | Live hazard and in-flight effect placed at the next start point at the moment of clear | "Something hit me the instant the next round began." |
 | Is each hazard drawn as large as it hits, while it hits? | Drawn extent against hit extent for each kind of hazard and pickup at spawn, before it becomes active, at full extent, and as it ends | "I was hit with nothing near me." |
-| Does a new or revived opponent appear at a fair distance? | Distance and time to first contact at spawn, lowest decile | "It appeared right in front of me." |
+| Does a new or revived opponent appear at a fair distance? | Distance and time to first contact at spawn, lowest decile; the share of hits from opponents that had only just appeared, on a person's replays where they exist | "It appeared right in front of me." |
 | *(respawn)* Is the moment after the player returns fair? | Failures within a few seconds of returning; whether their cause predates the return | "I was hit again the moment I came back." |
 | *(respawn)* Do accumulating failure counters pause while the player is out of play? | Counter through the whole time without control | "It kept counting while I was out." |
 | *(HUD)* Do coinciding ceremonies all show, and does each counter change match an event? | Two ceremonies forced onto one frame; each counter watched through a failure sequence | "It didn't show the bonus." "The count changed for no reason." |

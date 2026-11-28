@@ -1,6 +1,6 @@
 ---
 name: evaluating-gameplay-balance
-description: "Evaluates and improves gameplay balance from telemetry in any engine. Use when comparing monotonous vs exploratory play, diagnosing death/spawn/scoring/input issues, setting difficulty, timer, or pacing targets with human-limited simulated players, calibrating those players against a person's replays or run summaries across play sessions, or proposing structural balance fixes instead of numeric tuning."
+description: "Evaluates and improves gameplay balance from telemetry in any engine. Use when comparing monotonous vs exploratory play, diagnosing death/spawn/scoring/input issues, setting difficulty, timer, or pacing targets with human-limited simulated players, calibrating those players against a person's replays or run summaries across play sessions, checking games whose purchases, upgrades, or loadouts accumulate, or proposing structural balance fixes instead of numeric tuning."
 ---
 
 Use this skill to analyze whether a game rewards skillful play and to propose structural improvements.
@@ -32,7 +32,7 @@ Experience guardrails:
 - Game-over should be tied to hazards or world-state collapse.
 - Do not add hidden behavior that only helps or hurts test agents.
 - Avoid numeric-only tuning, branch-only fixes, and added randomness as the primary answer.
-- Treat hands-on play — replays where the game records them, run summaries otherwise — as calibration data for the human-limited profile. Replays are read-only evidence about the rules they were played under: never regenerate or migrate them after a rule change, and never refit a policy on rules the person has not played. When a report conflicts with simulated results, first check the harness for defects, then adjust the profile toward the report, re-run, and record the adjustment; do not dismiss the report with bot data alone. The disagreement runs in both directions, and a policy that underperforms the player may have weak decisions or overly harsh limits; compare the report's progress and failure causes with the policy's before choosing which to adjust. Follow *Calibrating against play reports* in `references/simulation-harness.md`.
+- Treat hands-on play — replays where the game records them, run summaries otherwise — as calibration data for the human-limited profile. Replays are read-only evidence about the rules they were played under. When a report conflicts with simulated results, check the harness for defects, then adjust the profile toward the report; do not dismiss the report with bot data alone. Follow *Calibrating against play reports* in `references/simulation-harness.md`.
 - Do not tune a parameter with a policy whose behavior is defined by that parameter (e.g. "wait while the timer is above 80 %"); the measurement moves with the tuning.
 
 Workflow:
@@ -42,21 +42,13 @@ Workflow:
    - If seeding is genuinely unavailable, use the non-deterministic band protocol above and keep run count, wall-clock window, policy definitions, and sampling cadence comparable.
 3. Validate that the report includes run configuration plus death, spawn, scoring, input, and usage telemetry.
 4. If telemetry is incomplete, report the gap and request instrumentation/rerun instead of judging balance from score alone.
-5. Sanity-check non-trivial policies before analyzing the game (see *Simulated-player sanity checks* in `references/simulation-harness.md`). A failed check is a harness defect: fix the policy, re-run, and report the defect instead of drawing conclusions from it. This includes the ceiling check: when a strong policy does no better than the human-limited one, rule out a saturated metric and a game that does not reward precision, then look for failures a person would avoid before concluding the policy is weak.
+5. Sanity-check non-trivial policies before analyzing the game (see *Simulated-player sanity checks* in `references/simulation-harness.md`). A failed check is a harness defect: fix the policy, re-run, and report the defect instead of drawing conclusions from it. This includes the ceiling check, before concluding that a strong policy is weak, and the missing-ability check, before concluding that an element does not matter.
 6. Analyze death, spawn, scoring, input, and usage patterns. Compare usage against the design's stated core interaction before reading the score ratio: a healthy ratio does not show that the core mechanic is what players spend their time on.
 7. Identify root causes in rules or generation logic.
 8. Propose at least three candidate fixes with expected impact, risk, and complexity.
-9. Re-test with the same policies, budgets, aggregation, and comparison protocol after implementation. Preserve the same seeds for deterministic runs; preserve the same run count and sampling setup for non-deterministic runs.
+9. Re-test with the same policies, budgets, aggregation, and comparison protocol after implementation. Preserve the same seeds for deterministic runs and judge differences as in *Comparing runs* (`references/simulation-harness.md`); preserve the same run count and sampling setup for non-deterministic runs.
 
-Project checker triage, when the report includes `ratio.diagnostic`:
-- Before applying any verdict below, check instrument confidence using evidence independent of the final score comparison. The verdicts are trustworthy only when the exploratory search demonstrably played the game: its best score improved across search iterations instead of staying flat from the start, or its runs engaged scoring opportunities and mechanics that the monotonous policies never touched. If neither signal is present, treat the result as instrument failure (the searcher could not find skilled play), not as evidence about the design: route the game to human or LLM review instead of triggering redesign or structural fixes. If the report lacks the search history or engagement telemetry needed to judge this, report the gap and request instrumentation rather than applying a verdict.
-- `mono_dominant`: a monotonous policy outscores exploratory play. Inspect input and scoring telemetry for a missing tradeoff, reusable scoring pulse, safe scoring, or raw-input reward. If the current README invariants do not prevent idle, hold-only, or safe-waiting dominance, this is a **design issue**: report it as such so the caller can revise the README and re-implement. Otherwise prefer structural code-level fixes (input-state, per-target, resource, cooldown, or risk-scoring).
-- `tied`: exploratory play cannot meaningfully exceed the monotonous baseline. This is a **design issue** unless telemetry clearly shows a single unfair hazard blocking both policies. Report it as a design issue so the caller can revise the README and re-implement; do not attempt code-level fixes for a fundamentally flawed mechanic.
-- `marginal`: exploratory play is ahead but not enough. Determine whether a specific code-level cause is identifiable (implementation issue) or whether the scoring/tradeoff structure itself is missing (design issue). For an implementation issue, prefer risk-based scoring, combo reset causes, scoring scale, or clearer scoring opportunities before touching raw spawn/speed numbers.
-
-**Abandonment criteria**: If the root cause requires changing the Core Experience or discarding the tag relationship to fix, or if 3 improvement attempts have already been exhausted, report that the design **cannot be salvaged within framework constraints** and recommend producing a Failure Report instead of forcing another redesign. Do not propose fixes that would invent a new game under the same slug just to pass the gate.
-
-When this skill runs inside a selection funnel — many candidates are generated, ranked, and culled rather than repaired — the Failure Report path does not apply: report the diagnosis and let the ranking eliminate the artifact. Reserve repair attempts and the 3-attempt limit for post-selection winners.
+When the report carries `ratio.diagnostic`, or the game sits in a generate-and-select funnel, apply *Checker triage* in `references/improvement-analysis.md` before acting on a verdict.
 
 When telemetry is summarized or sparse, request or add the smallest focused probe before editing. Useful probes include: death hazard id/type/age and player input window, spawn position and safety distance, score reason/target id/risk context, input cadence around score/death, active entity counts, score per unique opportunity, actions and score per source, time spent per region of the play space, fire and hit counts per threat, and the longest stretch with no primary threat present.
 
@@ -65,6 +57,7 @@ Read these references as needed:
 - `references/log-contract.md` for the engine-neutral telemetry schema.
 - `references/improvement-analysis.md` for analysis perspectives and report templates.
 - `references/balance-patterns.md` for structural balance patterns.
+- `references/build-choice-checks.md` when purchases, upgrades, equipment, or stacking effects accumulate over a run.
 - `references/godot-implementation-notes.md` for translating common balance fixes into Godot/GDScript.
 
 ## Companion skills

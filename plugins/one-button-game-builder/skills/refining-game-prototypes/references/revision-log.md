@@ -6,10 +6,11 @@ anything.
 
 ## Opening section
 
-Write once, before the first stage:
+Write before the first stage:
 
 - the intent statement, the core interaction, and the intended run structure;
 - the starting state of the build, as a short list of the rules that later entries change;
+- standing constraints the game's owner has stated, added as they arrive;
 - where the copy of the first playable build is kept.
 
 ## One entry per finding

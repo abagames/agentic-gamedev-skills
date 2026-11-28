@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "gameplay-debugging-toolkit",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Verify gameplay rules and implementation coverage, localize reproducible defects, and validate repairs with scoped evidence.",
   "author": {
     "name": "abagames",

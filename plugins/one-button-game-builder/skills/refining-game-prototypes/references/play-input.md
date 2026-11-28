@@ -23,14 +23,16 @@ Take whatever the session produced:
    build. A replay is read-only evidence about the rules it was played under: never regenerate,
    migrate, or re-record it after a rule change.
 2. **Open each flagged moment.** From the replay, or the nearest evidence the session left, extract
-   the state and the events in the seconds around it.
+   the state and the events in the seconds around it. From a replay, also answer "Is every threat a real
+   danger?" and "Does a new or revived opponent appear at a fair distance?", whether or not a note asks.
 3. **Turn each note into a question** answered on the played build, whatever stage it belongs to.
    - It matches a row in [stage-checks.md](stage-checks.md): answer that row.
    - It matches no row and is not taste: write it as a new question in the project's own check
      list, not in this skill, and answer it the same way.
    - It is taste (style, genre, how something feels): keep it for the questions in step 6.
 
-   An answer of `no` is an ordinary finding for the loop.
+   An answer of `no` is an ordinary finding for the loop. A standing constraint from the game's owner
+   ("do not weaken combinations") goes in the log's opening section and binds later decisions.
 4. **Route each proposal to design**, as a separate entry from the findings. The decision rules
    choose among repairs for a finding; they do not admit or reject proposals. Weigh the proposal
    against the intent statement, then do one of:

@@ -66,6 +66,9 @@ for any element added later.
 - "Does every mechanic earn its place?"
 - *(goal)* "Can any source of score or progress be repeated without advancing?"
 - *(variants)* "Can each variation be seen?" — the effect size, from telemetry.
+- "Is every threat a real danger?"
+- "Does a new or revived opponent appear at a fair distance?" (a stage 4 row) — when the change reaches
+  spawning, speed, or what the camera shows.
 - "Do constants derived from another quantity still fit it?"
 - Any other stage 1 question the change can affect that the existing probes answer. Those needing a
   lookup, an input search, or captures (*(reference)*, preventability, the variant frame pair) wait

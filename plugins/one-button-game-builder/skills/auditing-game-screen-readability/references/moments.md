@@ -11,6 +11,7 @@ moment tends to hide.
 | Popup anchored to an object at each screen edge | Clipped or off-screen |
 | Popup during the busiest effect stack | Lost among particles of the same colour |
 | Notice for each rare event (extend, loss, rule change) | Overwritten by a banner on the same frame |
+| Important notice arriving during heavy play | Drawn and legible but never noticed; show it again at the next calm moment |
 | Countdown in its last seconds | Same size and colour as when nothing is urgent |
 
 ## Coincidences to force

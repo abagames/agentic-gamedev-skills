@@ -69,6 +69,9 @@ itself and is not shown the withheld key at any point.
   misunderstood board) and a `matched` or `partial` prediction **licenses the goal answer to be
   scored against the withheld key**. It gates the case; it is not the intent verdict.
 
+- Close frames cannot show a change slower than their spacing (fading, refilling). A cue that exists only
+  over time is out of scope; a grader missing it is not a finding.
+
 ## Assigning action classes
 
 For the divergence metric, the evaluator assigns each scene's counterfactual first action to a class
@@ -83,7 +86,9 @@ the red thing" are one class. Cluster on the action, not the words.
 
 The control is a variant of the same build whose intent is knowingly destroyed by deliberately
 planted presentation-layer defects. Pick degradations that attack intent transmission without
-touching the simulation:
+touching the simulation, and choose the one that removes the cue carrying the role in *this* game:
+palette collapse will not separate a game whose roles read by shape or HUD. Pilot one or two control
+scenes before the full run.
 
 - **Palette collapse** — assign every gameplay role the same or near-indistinguishable color, so
   role-by-color reading is unavailable.

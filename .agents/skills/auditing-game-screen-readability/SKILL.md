@@ -1,6 +1,6 @@
 ---
 name: auditing-game-screen-readability
-description: "Audits what a running game's screen shows at the moments that matter, by capturing frames at gameplay events and at forced coincidences and checking them for overlapping or occluded text, indicators too faint, too small, or too brief to read, HUD elements whose meaning an isolated reader cannot name, and labels no decision depends on. Use when a game plays correctly but a display may be hidden, clipped, crowded, unexplained, or unnecessary, after adding HUD elements, notices, warnings, or score popups, or before release. Not for whether the goal, options, and risk can be read (use gating-intent-legibility), for choosing a visual direction (use directing-game-visuals), or for font selection and licensing (use styling-web-game-typography)."
+description: "Audits captured frames of a running game at key moments for text and indicators that are overlapped, clipped, faint, small, too brief, unexplained, or unnecessary. Use when a game plays correctly but its display may be hard to read, after adding HUD elements, notices, warnings, or score popups, or before release. Not for whether the goal, options, and risk can be read (use gating-intent-legibility), choosing a visual direction (use directing-game-visuals), or font selection and licensing (use styling-web-game-typography)."
 ---
 
 # Auditing Game Screen Readability
@@ -137,6 +137,7 @@ a list of moments that could not be captured.
 
 ## Limits
 
-This audit says an element can be seen and named. It does not say the game is understood, that the
+This audit says an element can be seen and named. It does not say that it is noticed under load
+(only play shows that), that the game is understood, that the
 layout is attractive, or that the display reads well on hardware the capture did not use. Colour
 vision deficiency and very small physical screens need a person or a dedicated simulation.

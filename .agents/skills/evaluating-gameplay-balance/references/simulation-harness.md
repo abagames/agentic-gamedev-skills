@@ -11,7 +11,7 @@ Build or locate these pieces before balance analysis.
 - **Game adapter**: a thin wrapper around the game loop exposing `init(seed)`, `step(input, dt)`, `get_score()`, `is_game_over()`, and optional `get_state_snapshot()`.
 - **Deterministic random source**: all spawn, hazard, reward, and AI randomness must use a seeded generator controlled by the harness.
 - **Public input schema**: the buttons, axes, touch regions, or action states a player can actually use, including ranges, neutral values, timing semantics, and simultaneous-input constraints when relevant.
-- **Visible-state schema**: the world facts policies may read, limited to what a player could infer from the screen unless the run is explicitly marked as an oracle upper bound.
+- **Visible-state schema**: the world facts policies may read, limited to what a player could infer from the screen (the camera's view, not the whole field) unless the run is explicitly marked as an oracle upper bound.
 - **Policy visibility map**: the visible-state features each policy can read.
 - **Policy execution profiles**: `oracle`, `precise`, or `human-limited` per non-baseline policy, with the human-limit parameter values (section 5).
 - **Input policies**: at minimum include idle/no-input and simple repeated-action policies; add game-specific monotonous policies when the control scheme differs.
@@ -119,6 +119,18 @@ Hand-written priority policies are the usual reason a strong policy is weak (sec
 
 Seeded runs still vary across seeds. Before reporting a rate (clears, survival, share of deaths) as a tuning target, double the seed count once and confirm the figure holds; a survival rate from 16 seeds can move by 20 points at 32.
 
+### Comparing runs
+
+When a verdict rests on a difference between two rule sets or strategies:
+
+- Pair by seed: report the mean per-seed difference with its standard error, and keep the per-seed values.
+- Read the size of the difference against its error, not the order of the means. "The best strategy changed" needs the new best to lead the old one by more than the error.
+- A difference inside the error is undetermined. Call it "no effect" only when the error is small beside the smallest effect that would change the decision.
+- When many differences are tested, estimate how many pass by chance, treat passes as candidates, and confirm them on fresh seeds. Observed case: 8 effects passed among 210 tests; 3 repeated.
+- Content identical on every seed (a fixed layout or schedule) is a single sample. Vary it, or limit the claim to it.
+
+Choose the seed count from the cost of a run and the smallest difference worth acting on; there is no standard count.
+
 Report the best score, elapsed time, seed, and variant. Keep the same search budget before and after changes so comparisons remain meaningful.
 
 Record the exploratory runner's budget in the report: number of seeds, variants, generations, random samples, replay mutations, max ticks, and visible-state features. If this budget changes after a gameplay fix, rerun the baseline with the new budget before comparing.
@@ -138,7 +150,7 @@ Declare one profile per policy:
 | Profile | Knowledge | Execution | Use for |
 |---|---|---|---|
 | `oracle` | hidden state allowed | unrestricted | upper bounds only |
-| `precise` | visible state | near-perfect timing and attention | exploit and degenerate-strategy detection; the exploratory ratio |
+| `precise` | visible state | near-perfect timing and attention | exploit and degenerate-strategy detection; whether strong play is ever at risk; the exploratory ratio |
 | `human-limited` | visible state | the limits below | difficulty, timers, pacing, progression targets |
 
 Monotonous baselines (idle, hold, fixed-cadence spam) need no profile beyond their definition; they are strategies, not skill models.
@@ -181,7 +193,7 @@ Procedure:
    - The policy underperforms the player: either its decisions are weak or its limits are too harsh. Read its failures. If it fails by choosing badly (wrong target, no retreat, standing in a telegraphed hazard), strengthen its decisions (section 4, look-ahead). If it chooses as a person would and fails in execution (late, imprecise, lapses a person does not have at this pace), relax the limit responsible. Both can hold; fix the one the failures show first and re-run.
 5. Place the person on the skill axis. Matching only the outcome is this step, separate from and cheaper than step 3. One run summary cannot fix several parameters independently: place the person on a single axis running from the weakest modelled player to the strongest policy, and move along it until the simulated outcome on that build matches. Add a weaker rung when the person sits below every existing policy. A rung fitted to one person, often the designer and usually an expert, is not the audience; keep the ladder's other rungs as the check on breadth.
 6. Keep each fitted policy as a rung labelled with the person and the session it came from. A first play and a practised play may be different rungs; the same person can move up a rung within a few games. On later sessions, compare the existing rungs first. Refit only when the person falls outside every rung, or when a difficulty decision depends on a figure the rungs disagree on.
-7. To judge new rules against a person, run that person's rung on the new rules. Never refit on rules the person has not played; a refit waits for play on those rules.
+7. To judge new rules against a person, run that person's rung on the new rules. For a state no policy reaches (a late phase, an unusual build), save states from the person's replay on the played build and have the policies continue from them under the old and the new rules; label the result as policy play from the person's state, not as the person's play. Never refit on rules the person has not played; a refit waits for play on those rules.
 8. Record the play received, the build it refers to, the person and session, the mechanism comparison, the rung, and any adjusted values.
 
 A run summary is only as useful as its numbers. Where the game records no replays, have it produce them: at the end of a run, show or log one line with progress reached, failures by cause, and elapsed time, so a report is a paste and not a recollection. Without it, ask for exactly those three things.
@@ -211,6 +223,8 @@ Before drawing balance conclusions, check each non-trivial policy for artifacts 
 
 - **Ceiling check (`oracle` and `precise`):** ask whether the strong policy's decisions, not the game, limit its results. Similar results for the strong and human-limited policies raise the question but do not answer it. Rule out the innocent explanations first: the metric is saturated (both clear everything, or both hit a score cap), or the game does not reward execution precision, so the profiles should not differ. Then look for direct evidence: the strong policy fails in ways a person would plainly avoid (chasing an unreachable target, sitting in a telegraphed hazard); fixing a defect in the policy moves results more than a rule change does; or a play report describes a person outperforming it. Only with such evidence is the policy the ceiling, and its results then say nothing about how hard the game is.
 - **Hold-duration probe (`human-limited`, controls that read hold time):** drive the control with presses of realistic length (see *Input duration*) and confirm the intended result is reachable. A policy that only taps reports nothing about such a control.
+
+- **Missing-ability check (all profiles):** before reading "this element does not matter" or "this option is weak" from a policy, ask whether the policy has the ability the element works through: planning ahead, staying still, perceiving the telegraph, buying for a later phase. If not, name the missing ability and report the result as undetermined until a policy gains it or play settles it. If none can be named, the negative result stands. Observed case: policies that never stand still ranked a character built on standing still among the weakest; a person cleared with it while stationary 49 % of the time.
 
 Oracle and precise policies are expected to act faster than humans; do not apply the human input-rate checks to them.
 
@@ -274,15 +288,10 @@ Reject or revise the harness when:
 - The exploratory runner gets hidden information that a player cannot perceive.
 - A policy's execution profile is undeclared, or difficulty and pacing targets were set from `oracle` or `precise` runs.
 - A policy failed a sanity check in section 6 and its runs were still used for conclusions.
-- A tuned parameter was measured with a policy defined by that same parameter.
 - The public input schema or visible-state schema is undocumented.
 - The logger awards score from input facts rather than in-game causal events.
 - The report only contains summary score and elapsed time, with no death/spawn/scoring/input/usage breakdown.
 - The strong policy was shown to be the ceiling and difficulty was still judged from it, or it was declared the ceiling from close results alone.
-- Stalling was called an exploit from per-round score alone, without its cap, cost, and whole-run effect.
-- A play report was fitted on a different build from the one that was played.
-- A replay was regenerated or migrated after a rule change, or replaced by simulated runs.
-- A policy was refit on rules the person has not played, or an earlier session's rung was overwritten instead of kept.
-- A human-like policy was fitted on outcome alone when replays showing the person's mechanism were available.
+- A step of *Calibrating against play reports* was violated: wrong build, altered replay, refit on unplayed rules, or an earlier rung overwritten.
 - A goal-driven game was evaluated without the objective-ignoring policies.
 - Before/after comparisons use different seeds, budgets, policies, or max ticks without explanation.

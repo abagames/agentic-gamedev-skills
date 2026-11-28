@@ -80,8 +80,4 @@ Policy expectations:
 - For goal-driven games, add `stall_for_score` and `survive_only` under `monotonous.cases` or a separate `objective_ignoring` block, with per-round score beside the prompt-clear score.
 - Telemetry details may vary by engine, but preserve the five analysis perspectives.
 - A report that only contains score, elapsed time, and `exploratory_ratio` is a summary, not enough for root-cause balance judgment.
-
-Interpretation guide:
-- `<= 1.0`: fail; monotonous play is optimal or tied.
-- `1.0-1.5`: needs work; skill reflection is weak.
-- `> 1.5`: pass as a detector, subject to experience guardrails.
+- Ratio bands are in `improvement-analysis.md` section 6.1.

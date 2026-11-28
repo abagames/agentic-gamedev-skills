@@ -7,7 +7,7 @@ The purpose is structural improvement of rules, generation logic, and state tran
 
 Project-specific execution rules remain outside this reference. This reference covers reusable improvement analysis and implementation patterns.
 
-### Repository-specific: GA-checked one-button games
+### Checker triage: GA-checked one-button games
 
 Applies only to repositories whose checker emits a genetic-search `detailedLog` and a
 `ratio.diagnostic` field. Ignore this section for hand-written harnesses.
@@ -16,6 +16,15 @@ Verbose checker output should be used for improvement diagnosis, but do not infe
 monotonous-policy logs alone. Use the GA `detailedLog` to understand what exploratory play
 tried, then compare only the relevant policy summaries or focused probes needed to verify the
 suspected invariant.
+
+- Before applying any verdict below, check instrument confidence using evidence independent of the final score comparison. The verdicts are trustworthy only when the exploratory search demonstrably played the game: its best score improved across search iterations instead of staying flat from the start, or its runs engaged scoring opportunities and mechanics that the monotonous policies never touched. If neither signal is present, treat the result as instrument failure (the searcher could not find skilled play), not as evidence about the design: route the game to human or LLM review instead of triggering redesign or structural fixes. If the report lacks the search history or engagement telemetry needed to judge this, report the gap and request instrumentation rather than applying a verdict.
+- `mono_dominant`: a monotonous policy outscores exploratory play. Inspect input and scoring telemetry for a missing tradeoff, reusable scoring pulse, safe scoring, or raw-input reward. If the current README invariants do not prevent idle, hold-only, or safe-waiting dominance, this is a **design issue**: report it as such so the caller can revise the README and re-implement. Otherwise prefer structural code-level fixes (input-state, per-target, resource, cooldown, or risk-scoring).
+- `tied`: exploratory play cannot meaningfully exceed the monotonous baseline. This is a **design issue** unless telemetry clearly shows a single unfair hazard blocking both policies. Report it as a design issue so the caller can revise the README and re-implement; do not attempt code-level fixes for a fundamentally flawed mechanic.
+- `marginal`: exploratory play is ahead but not enough. Determine whether a specific code-level cause is identifiable (implementation issue) or whether the scoring/tradeoff structure itself is missing (design issue). For an implementation issue, prefer risk-based scoring, combo reset causes, scoring scale, or clearer scoring opportunities before touching raw spawn/speed numbers.
+
+**Abandonment criteria**: If the root cause requires changing the Core Experience or discarding the tag relationship to fix, or if 3 improvement attempts have already been exhausted, report that the design **cannot be salvaged within framework constraints** and recommend producing a Failure Report instead of forcing another redesign. Do not propose fixes that would invent a new game under the same slug just to pass the gate.
+
+When this skill runs inside a selection funnel — many candidates are generated, ranked, and culled rather than repaired — the Failure Report path does not apply: report the diagnosis and let the ranking eliminate the artifact. Reserve repair attempts and the 3-attempt limit for post-selection winners.
 
 Notes:
 
@@ -32,53 +41,9 @@ Analyze output logs from a repeatable test harness and perform the following.
 
 ## 2. Log Input Contract
 
-The preferred engine-neutral contract is defined in `log-contract.md`. The analysis target is the structure below.
-
-```json
-{
-  "version": "1.0",
-  "timestamp_utc": "2026-03-05T12:00:00",
-  "run_config": {
-    "seed_set": [2001, 2002, 2003],
-    "fixed_dt": 0.0166667,
-    "max_ticks": 3600,
-    "policy_budget": "same before and after",
-    "input_schema": {
-      "primary": {"type": "boolean", "timing": ["pressed", "held", "released"]}
-    },
-    "visible_state_schema": ["player_position", "hazards", "rewards"],
-    "policy_visibility": {
-      "hold_action": [],
-      "exploratory": ["player_position", "hazards", "rewards"]
-    }
-  },
-  "monotonous": {
-    "cases": {
-      "no_input":     {"score": 0,  "elapsed": 4.2,  "ended": true},
-      "hold_action":  {"score": 30, "elapsed": 16.7, "ended": true},
-      "spam_action":  {"score": 42, "elapsed": 18.1, "ended": true}
-    },
-    "max_score": 42
-  },
-  "exploratory": {
-    "best": {"score": 95, "elapsed": 24.9, "ended": true},
-    "best_seed": 2001,
-    "best_variant": 3
-  },
-  "exploratory_ratio": 2.26,
-  "telemetry": {
-    "death_analysis": {},
-    "spawn_analysis": {},
-    "scoring_analysis": {},
-    "input_analysis": {}
-  }
-}
-```
+Use the schema in `log-contract.md`.
 
 - Default keys for `monotonous.cases` are `no_input` / `hold_action` / `spam_action`; custom policies are allowed when they match the game's controls.
-- `run_config` records the comparison conditions that must stay fixed across before/after runs, including policy visibility.
-- `exploratory_ratio` is placed at top level (`exploratory.best.score / monotonous.max_score`).
-- `telemetry` details may vary by game implementation, but the following perspectives must be preserved, together with the usage perspective (`usage_analysis` in `log-contract.md`).
 
 ## 3. Log Analysis Perspectives
 
@@ -356,38 +321,6 @@ Treat generated screenshots or state summaries as **state-consistency evidence**
 - Evaluation operation:
   - Web/manual-play screenshots are the source of truth for visual quality
   - Limit headless images to CI regression checks (composition/density/role breakdown detection)
-
-#### Minimal Implementation Pattern
-
-Provide an image-generation or state-summary API callable from tests.
-
-```text
-capture_debug_frame(path):
-  snapshot = world.get_capture_snapshot()
-  image = create_blank_image(render_width, render_height, background_color)
-  for each hazard in snapshot.hazards:
-    draw_rect(image, hazard.bounds, hazard_debug_color)
-  draw_player_marker(image, snapshot.player_position)
-  save_image(image, path)
-```
-
-Invoke from the automated test harness under fixed-scene conditions.
-
-```text
-# test harness pseudocode
-capture_state_summaries(game):
-  game.reset(seed_for_low_density)
-  step_until_low_density_condition(game)
-  game.capture_debug_frame("logs/screens/scene_a.png")
-
-  game.reset(seed_for_high_density)
-  step_until_high_density_condition(game)
-  game.capture_debug_frame("logs/screens/scene_b.png")
-
-  game.reset(seed_for_near_failure)
-  step_until_near_failure_condition(game)
-  game.capture_debug_frame("logs/screens/scene_c.png")
-```
 
 Fallback rules:
 

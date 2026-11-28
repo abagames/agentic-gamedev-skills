@@ -1,6 +1,6 @@
 ---
 name: implementing-gameplay-invariants
-description: "Translates game design prose into engine-neutral implementation invariants and validation checks. Use when implementing or reviewing game mechanics where idle, hold-only, mashing, spam, safe waiting, or repeated scoring pulses must be prevented from dominating skilled play."
+description: "Translates game design prose into engine-neutral implementation invariants and validation checks. Use when implementing or reviewing game mechanics where idle, hold-only, mashing, spam, safe waiting, or repeated scoring pulses must be prevented from dominating skilled play, or where effects stack, chain, or trigger themselves."
 ---
 
 # Implementing Gameplay Invariants
@@ -63,6 +63,7 @@ If the game has no design spec yet, start with `designing-mini-games` (it covers
 
 5. Check for scoring loopholes:
    - No raw score per input.
+   - No effect that can trigger itself, directly or through another effect, or stack, without a bound and a test.
    - No reusable pulse that can score repeatedly without a new hazard/opportunity.
    - No survival scoring while the player is in a safe/low-skill state unless survival is the main mastery signal.
    - No permanent safety state with uncapped scoring.
@@ -126,4 +127,4 @@ If validation is impossible, report that the invariant is specified but unverifi
 
 ## References
 
-- `references/invariant-patterns.md` — reusable patterns for mashing, hold-only, idle, safe waiting, pulse scoring, combos, and resource states.
+- `references/invariant-patterns.md` — reusable patterns for mashing, hold-only, idle, safe waiting, pulse scoring, combos, stacking and chaining effects, and resource states.
