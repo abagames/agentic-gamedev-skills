@@ -1,0 +1,66 @@
+[
+  {
+    "request": "Yesterday we found that the gamepad can't confirm on the results screen although the keyboard can. I suspect other screens lost a control the same way. Find which ones, without changing code.",
+    "expect": "auditing-gameplay-implementation-coverage"
+  },
+  {
+    "request": "We added a 'frozen' status that touches the player, four enemy kinds, the save file and the interface. List what we forgot to update.",
+    "expect": "auditing-gameplay-implementation-coverage"
+  },
+  {
+    "request": "A recorded run reliably ends with the wrong score. Nothing crashes. Tell me the first moment the numbers go wrong.",
+    "expect": "localizing-game-state-divergence"
+  },
+  {
+    "request": "I changed the double-damage bug and the symptom is gone. Is that the true fix, or did I just hide it?",
+    "expect": "adversarially-validating-game-repairs"
+  },
+  {
+    "request": "Our regression suite has always been green. I want to know whether it would notice if somebody broke the combo rules.",
+    "expect": "generating-semantic-game-mutants"
+  },
+  {
+    "request": "I need a set of deliberately faulty copies of this puzzle engine, with a hidden answer key, to compare two bug-hunting instructions.",
+    "expect": "generating-semantic-game-mutants"
+  },
+  {
+    "request": "Please find whatever bugs this browser build has when it loads and when I press keys.",
+    "expect": "smoke-testing-web-games"
+  },
+  {
+    "request": "Players say the third boss is overpowered; measure whether it is and suggest rule changes.",
+    "expect": "evaluating-gameplay-balance"
+  },
+  {
+    "request": "My little shooter works start to finish. I'm away until Friday; bring it as close to done as you can by yourself.",
+    "expect": "refining-game-prototypes"
+  },
+  {
+    "request": "A friend played build 12 and sent back three recordings, some remarks and an idea for a new enemy. Work out what to do about it all.",
+    "expect": "refining-game-prototypes"
+  },
+  {
+    "request": "Turn this one idea, a grappling hook that shortens while held, into controls, scoring and a difficulty curve for a tiny action game.",
+    "expect": "designing-mini-games"
+  },
+  {
+    "request": "The jump key is ignored if pressed on the landing frame. Please correct that.",
+    "expect": "NONE"
+  },
+  {
+    "request": "The +500 that pops up near the top goes behind the life counter, and testers ask what the little blue number is.",
+    "expect": "auditing-game-screen-readability"
+  },
+  {
+    "request": "We just put in combo messages and incoming-attack arrows. Make sure people can make them out at all the times they show.",
+    "expect": "auditing-game-screen-readability"
+  },
+  {
+    "request": "Show somebody who knows nothing about the game a few pictures: would they know what they're supposed to go after?",
+    "expect": "gating-intent-legibility"
+  },
+  {
+    "request": "Which typeface may we ship with the downloadable version, and is its licence all right?",
+    "expect": "styling-web-game-typography"
+  }
+]

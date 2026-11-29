@@ -141,7 +141,10 @@ The following individual skills are imported or referenced from other repositori
 
 - `tools/install-external-skills.sh` — stage and validate supported external skills before replacing `.agents/skills/<name>/`; failed updates preserve the installed version. Reference-only entries above are not automatic targets.
 - `tools/check-readme-skills.sh` — verify local skill directories and external `.gitignore` entries against this README. Exits non-zero on drift.
-- `tools/tests/test-repository-tools.sh` — exercise installer success, failure recovery, path containment, and README consistency without network access or changes to installed skills.
+- `python3 tools/check-skill-content.py` — check skill frontmatter, file and section references, and quoted check questions. `--base <ref>` also warns about `SKILL.md` growth.
+- `python3 tools/check-plugin-versions.py --base <ref>` — fail when a published plugin payload changed without a higher bundle version.
+- `tools/skill-evals/` — manual, model-based checks for skill selection after description changes. Not part of CI.
+- `tools/tests/test-repository-tools.sh` — exercise installer success, failure recovery, path containment, README consistency, and content- and version-check detection without network access or changes to installed skills.
 - `python3 tools/plugin-bundles/build.py plugin-bundles/<bundle>.json --target codex|claude` — build a self-contained plugin with a v3 payload hash/mode inventory. `--publishable` gates clean inputs; it does not imply strict reproducibility or official approval. Rebuild ignored `dist/` outputs instead of editing or committing them.
 - `tools/tests/test-plugin-bundles.sh` — validate compositions, generated artifacts, deterministic skill hashes, and rejection of unsafe or malformed inputs.
 - `python3 tools/plugin-bundles/published.py --write|--check` — regenerate or verify the seven tracked plugin roots and the Codex, Codex API-key, and Claude catalogs from compositions and canonical skills. The check rejects stale payloads, missing or extra roots, path escape, and identity/version drift.

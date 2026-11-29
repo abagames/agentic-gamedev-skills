@@ -45,11 +45,14 @@ Applies both to work done in this repository and to the verification steps skill
 Before finishing skill changes:
 
 - Run `bash tools/check-readme-skills.sh`. It must exit 0; it diffs `.agents/skills/` against both `README.md` and `README.ja.md`.
+- Run `python3 tools/check-skill-content.py`. It must exit 0; it checks frontmatter, file and section references, and quoted check questions. Add `--base main` to see size growth.
+- For a changed skill, raise `version` in every `plugin-bundles/*.json` that lists it above the one on `origin/main` (once is enough until it is pushed there), and run `python3 tools/plugin-bundles/published.py --write`. Never edit `plugins/` by hand.
+- Run `bash tools/tests/test-plugin-bundles.sh` and `python3 tools/check-plugin-versions.py --base origin/main` after changing a bundled skill or a bundle.
+- When a description change could alter which skill is chosen, or the blind-spot schedule changes, propose the matching check in `tools/skill-evals/README.md`. It calls a model: run it only when the user asks.
 - Run `bash tools/tests/test-repository-tools.sh` after changing anything under `tools/`.
 
-The script only matches skill names. These still need a human or agent read:
+The scripts do not judge meaning. These still need a human or agent read:
 
 - Check that the relevant `SKILL.md` has a clear `name` and a `description` following the frontmatter convention above.
-- Confirm linked supporting files exist.
 - Confirm the README overview paragraphs and section groupings still describe what the repository actually contains.
 - Note any validation that was not possible.

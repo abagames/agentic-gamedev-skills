@@ -53,9 +53,11 @@ Run the repository checks after any plugin-distribution change:
 
 ```bash
 bash tools/check-readme-skills.sh
+python3 tools/check-skill-content.py
 bash tools/tests/test-repository-tools.sh
 bash tools/tests/test-plugin-bundles.sh
 python3 tools/plugin-bundles/published.py --repo . --check
+python3 tools/check-plugin-versions.py --base origin/main
 git diff --check
 ```
 

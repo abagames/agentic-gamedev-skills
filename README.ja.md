@@ -137,7 +137,10 @@ GitHub 公開後、Claude Code では `abagames/agentic-gamedev-skills` を mark
 
 - `tools/install-external-skills.sh`: 対応済みの外部 skill を段階配置先へ取得・検証してから `.agents/skills/<name>/` を置き換える。失敗時は導入済み版を保持する。参照のみの項目は自動取得の対象外。
 - `tools/check-readme-skills.sh`: ローカル skill ディレクトリと `.gitignore` の外部 skill を README と照合する。不一致なら非ゼロ終了する。
-- `tools/tests/test-repository-tools.sh`: ネットワークや導入済み skill を変更せず、installer の成功・失敗復元・path containment・README 整合性を検証する。
+- `python3 tools/check-skill-content.py`: skill の frontmatter、ファイルと節の参照、引用した検査質問を検証する。`--base <ref>` を付けると `SKILL.md` の増加も警告する。
+- `python3 tools/check-plugin-versions.py --base <ref>`: 公開 plugin の内容が変わったのにバンドルの版が上がっていなければ失敗する。
+- `tools/skill-evals/`: description 変更後のスキル選択を手動で確認する、モデルを使う検査。CI には含めない。
+- `tools/tests/test-repository-tools.sh`: ネットワークや導入済み skill を変更せず、installer の成功・失敗復元・path containment・README 整合性・内容検査と版検査の検出力を検証する。
 - `python3 tools/plugin-bundles/build.py plugin-bundles/<bundle>.json --target codex|claude`: スキルと資産から自己完結した plugin を生成する。全ペイロードの hash・実行権限を lock v3 に記録する。`--publishable` は clean input のゲートであり、完全再現性や公式承認は意味しない。生成された `dist/` は直接編集・commit せず再生成する。
 - `tools/tests/test-plugin-bundles.sh`: composition、生成 artifact、決定的な skill hash、不正または危険な入力の拒否を検証する。
 - `python3 tools/plugin-bundles/published.py --write|--check`: composition と canonical skill から、追跡対象の7つの plugin root と Codex、Codex API key、Claude catalog を再生成または検証する。stale payload、root の不足・過剰、path escape、identity / version drift を拒否する。

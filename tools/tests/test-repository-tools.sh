@@ -374,6 +374,88 @@ test_readme_check_detects_translated_readme_drift() {
     && ! grep -q 'not mentioned in README.md:' "$root/output.log"
 }
 
+make_content_fixture() {
+  local root="$1"
+  mkdir -p "$root/.agents/skills"
+  cp -R "$REPO_ROOT/.agents/skills/refining-game-prototypes" \
+    "$REPO_ROOT/.agents/skills/evaluating-gameplay-balance" "$root/.agents/skills/"
+}
+
+# Plant one defect in a copy of real skills; the check must name it.
+content_check_catches() {
+  local name="$1" file="$2" from="$3" to="$4" expected="$5"
+  local root="$TEST_ROOT/content-$name"
+  make_content_fixture "$root"
+  python3 - "$root/.agents/skills/$file" "$from" "$to" <<'PY' || return 1
+import sys
+path, old, new = sys.argv[1:]
+text = open(path, encoding="utf-8").read()
+if old not in text:
+    sys.exit("fixture text not found: " + old)
+open(path, "w", encoding="utf-8").write(text.replace(old, new, 1))
+PY
+  python3 "$REPO_ROOT/tools/check-skill-content.py" --repo "$root" >"$root/output.log" 2>&1
+  [ "$?" -eq 1 ] && grep -qF "$expected" "$root/output.log"
+}
+
+make_version_fixture() {
+  local root="$1"
+  mkdir -p "$root/plugin-bundles" "$root/plugins/demo"
+  printf '{"version": "0.1.9"}\n' >"$root/plugin-bundles/demo.json"
+  printf 'one\n' >"$root/plugins/demo/a.md"
+  git -C "$root" init -q -b main \
+    && git -C "$root" add . \
+    && git -C "$root" -c user.name=t -c user.email=t@example.invalid \
+      -c commit.gpgsign=false commit -qm base
+}
+
+version_check_exits() {
+  local root="$1" expected="$2" version="$3"
+  printf '{"version": "%s"}\n' "$version" >"$root/plugin-bundles/demo.json"
+  python3 "$REPO_ROOT/tools/check-plugin-versions.py" --repo "$root" --base main \
+    >"$root.log" 2>&1
+  [ "$?" -eq "$expected" ]
+}
+
+test_version_check_requires_bump_for_changed_payload() {
+  local root="$TEST_ROOT/versions"
+  make_version_fixture "$root" || return 1
+  version_check_exits "$root" 0 0.1.9 || return 1
+  printf 'new\n' >"$root/plugins/demo/b.md"
+  version_check_exits "$root" 1 0.1.9 || return 1
+  rm "$root/plugins/demo/b.md"
+  printf 'two\n' >"$root/plugins/demo/a.md"
+  version_check_exits "$root" 1 0.1.9 || return 1
+  version_check_exits "$root" 1 0.1.8 || return 1
+  version_check_exits "$root" 0 0.1.10 || return 1
+  python3 "$REPO_ROOT/tools/check-plugin-versions.py" --repo "$root" --base absent \
+    >"$root.log" 2>&1
+  [ "$?" -eq 2 ]
+}
+
+test_content_check_accepts_real_skills() {
+  python3 "$REPO_ROOT/tools/check-skill-content.py" --repo "$REPO_ROOT"
+}
+
+test_content_check_catches_planted_defects() {
+  local balance=evaluating-gameplay-balance refine=refining-game-prototypes ok=0
+  content_check_catches file "$balance/SKILL.md" \
+    references/build-choice-checks.md references/absent.md "missing file" || ok=1
+  content_check_catches heading "$balance/references/simulation-harness.md" \
+    "### Comparing runs" "### Comparing" "no heading 'Comparing runs'" || ok=1
+  content_check_catches section "$balance/references/log-contract.md" \
+    "section 6.1" "section 9.9" "no section 9.9" || ok=1
+  content_check_catches question "$refine/references/stage-checks.md" \
+    "Is every threat a real danger?" "Is every threat dangerous?" "quoted question not in" || ok=1
+  content_check_catches quotes "$refine/SKILL.md" \
+    "reviewer. Use" 'reviewer. "Use' "unescaped double quote" || ok=1
+  content_check_catches long "$refine/SKILL.md" "Drives a playable" \
+    "$(printf 'x%.0s' {1..1100})" "(limit 1024)" || ok=1
+  content_check_catches name "$refine/SKILL.md" \
+    "name: refining-game-prototypes" "name: refining" "does not match the directory" || ok=1
+  return "$ok"
+}
+
 run_test "failed single-file update preserves the installed skill" \
   test_single_file_failure_preserves_existing
 run_test "failed subtree copy preserves the installed skill" \
@@ -404,6 +486,12 @@ run_test "README check accepts an in-sync README.ja.md" \
   test_readme_check_accepts_matching_translated_readme
 run_test "README check reports README.ja.md drift" \
   test_readme_check_detects_translated_readme_drift
+run_test "version check requires a bump for a changed payload" \
+  test_version_check_requires_bump_for_changed_payload
+run_test "content check accepts the repository skills" \
+  test_content_check_accepts_real_skills
+run_test "content check catches each planted defect" \
+  test_content_check_catches_planted_defects
 
 if [ "$FAILURES" -ne 0 ]; then
   printf '%s test(s) failed\n' "$FAILURES" >&2
