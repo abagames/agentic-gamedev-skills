@@ -72,6 +72,34 @@ Finalize sorted events and compute:
 Prefer a seamless boundary over a generic fade-out. Use a fade only when the cue is intentionally
 one-shot or the game transition calls for it.
 
+## Aligning section changes with gameplay
+
+Changing the arrangement only at a phrase or bar boundary keeps the seam musical but makes the
+music late. In the observed case, switches waited for the next 4-bar phrase and landed 2 to 4 s
+after the section they announced; before that, switches cut mid-phrase and silenced sounding
+notes within 15 ms. Decide for each transition which kind it is:
+
+- **Known in advance** (a scripted timeline, timed sections, a countdown): schedule backwards
+  from the gameplay boundary. Start a link at the last phrase boundary before it — a fill toward
+  a climax, a descending or rising bridge ending on the dominant of the next section — and fit
+  its length in whole beats, skipping beats at its head, so that the next section's downbeat
+  falls on the gameplay boundary. Place a link only where the next section cannot simply
+  continue the current material.
+- **Not known in advance** (a phase set by player damage or a player choice): move at the next
+  bar, with a short pickup over the beat before it.
+
+In both, let notes that started before the cut ring out (a tail baked per segment or per bar)
+and mark the start of the new section, for example with a crash, so the change sounds
+intended. A restart or time jump — a new run, a warp, a rewind — resolves to a section start and
+never resumes inside a link; in the observed case, a fresh start inside a lead-in stopped the
+page with an error.
+
+Measure every transition against the gameplay times it serves: run a level's timeline through
+a mock audio context or an offline render and record the offset of each section change from its
+gameplay boundary. Bound the predictable ones (in the observed case ±0.25 s, reached at −0.06 to
++0.19 s) and the unpredictable ones at one bar. Check each seam for clicks: the largest
+sample-to-sample difference around the switch is no larger than in ordinary playback.
+
 ## Variation checks
 
 Across representative seeds or runs, compare:

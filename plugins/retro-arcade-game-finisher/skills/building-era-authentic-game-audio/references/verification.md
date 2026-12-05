@@ -59,6 +59,9 @@ assert:
 - Assert shared-noise collisions are resolved.
 - Assert loop starts/releases pair and no tail exceeds the allowed boundary.
 - Assert adaptive layer changes occur only at declared musical/game boundaries.
+- Where sections follow gameplay boundaries, assert each section change's offset from its
+  gameplay boundary stays within the bound set in *Aligning section changes with gameplay*
+  ([composition-workflow.md](composition-workflow.md)).
 
 ## Rendered-output measurement
 

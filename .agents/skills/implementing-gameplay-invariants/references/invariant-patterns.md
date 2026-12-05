@@ -165,6 +165,28 @@ Validation:
 
 - The densest reachable arrangement with the maximum copies terminates within the stated bound. A test that only shows the chain occurring does not cover this.
 
+## Continuous Motion Across State Changes
+
+Problem: an actor's position is a closed-form function of elapsed time, such as `x = cx + sin(t × speed) × amp`, and a state or phase change replaces `speed`, `amp`, the center, or the whole expression in one tick. Evaluated at the same `t` with new parameters, the expression returns a different place, and the actor jumps. Every position is still a valid output of the formula, so no value assertion fails. Observed case: a boss jumped about 57 px sideways in one tick on entering its second phase.
+
+Implementation invariants:
+
+- The distance an actor moves in one tick stays within its declared maximum speed, through every state and phase change.
+- A state change alters rates and targets, never the current position or phase angle.
+
+Patterns:
+
+- `accumulated-phase`: advance the angle every tick (`theta += speed × dt`) and derive the position from it, so a new speed changes only the rate.
+- `eased-parameter`: move amplitudes, centers, and targets toward their new values over a stated time instead of assigning them.
+- `velocity-integration`: move by velocity under an acceleration limit where the motion should read as heavy.
+- `declared-discontinuity`: a teleport, respawn, or warp is declared per actor and event and exempted there, not by raising the global bound.
+
+Validation:
+
+- Keep a step check running in smoke and balance runs: record any live, on-screen actor that moves more than a bound in one tick, and fail when the record is not empty. Set the bound above the fastest legitimate move (in the observed case 8 px against a largest legitimate 3.4 px), and revisit it when a new actor is legitimately faster.
+- Prove the check once by restoring the defect on a copy and seeing it fail.
+- Measure turning the same way, as the change of heading per tick; a still frame does not show a snap.
+
 ## Difficulty and Readability Bounds
 
 Problem: a fix beats a policy by making the game unreadable or excessively slow to validate.

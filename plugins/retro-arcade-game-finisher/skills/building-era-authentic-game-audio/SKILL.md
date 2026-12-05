@@ -105,6 +105,10 @@ is not `none`. Apply the generalized pipeline:
 4. apply timbral techniques without breaking the voice budget;
 5. finalize a deterministic timeline and loop diagnostics.
 
+When sections change with gameplay (areas, phases, a timeline), align each change with the
+gameplay boundary it serves and measure the offset; musical-boundary quantization alone makes the
+music seconds late.
+
 Prefer short recognizable cells, deliberate rests, and gameplay-responsive density over a
 modern full arrangement. Keep variation structural enough to matter but bounded enough that
 the cue retains identity.

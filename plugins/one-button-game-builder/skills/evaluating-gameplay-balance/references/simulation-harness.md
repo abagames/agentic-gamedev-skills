@@ -226,6 +226,8 @@ Before drawing balance conclusions, check each non-trivial policy for artifacts 
 
 - **Missing-ability check (all profiles):** before reading "this element does not matter" or "this option is weak" from a policy, ask whether the policy has the ability the element works through: planning ahead, staying still, perceiving the telegraph, buying for a later phase. If not, name the missing ability and report the result as undetermined until a policy gains it or play settles it. If none can be named, the negative result stands. Observed case: policies that never stand still ranked a character built on standing still among the weakest; a person cleared with it while stationary 49 % of the time.
 
+- **Reach check (all profiles):** when a change that should affect a policy leaves its figures identical to several decimal places, the change is not reaching the policy; find out why before reading the result. A common cause is a list of kinds the policy uses to classify entities (which are bosses, threats, targets) that a new kind is missing from, so the policy meets it with the wrong settings. Add each new kind to every such list in the same change. Observed case: fits to a new boss came out the same to four places as without the boss's settings, because the policy took only the original boss kind for a boss; three fits had never fitted that boss.
+
 Oracle and precise policies are expected to act faster than humans; do not apply the human input-rate checks to them.
 
 ## 7. Telemetry Events

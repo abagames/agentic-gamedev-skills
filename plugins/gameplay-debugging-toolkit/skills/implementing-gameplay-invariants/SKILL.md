@@ -106,6 +106,7 @@ what the player should do, and is not drawn, is indistinguishable from an unfair
 - Safe scoring: the safest state also earns points or preserves a multiplier.
 - Hidden tester patch: code special-cases a bad policy instead of creating visible game rules.
 - Numeric-only fix: spawn rates or score values are changed without enforcing the missing invariant.
+- Formula swap at a state change: an actor's position is a function of elapsed time, and a phase change replaces its parameters, so it jumps in one tick while every value stays valid.
 - Unbounded entities: scoring or hazard objects live too long, causing slow validation and spam score loops.
 - Seed-specific surprise: the validation seed creates early hazards/gaps that violate design assumptions, and the issue is found only after a full GA run.
 - Invariant conflict: the design requires mutually exclusive invariants (e.g., "idle must die" and "survival is the only scoring"). If resolving the conflict requires changing the Core Experience or discarding the tag relationship, report that the design is unsalvageable and recommend a Failure Report.
@@ -127,4 +128,4 @@ If validation is impossible, report that the invariant is specified but unverifi
 
 ## References
 
-- `references/invariant-patterns.md` — reusable patterns for mashing, hold-only, idle, safe waiting, pulse scoring, combos, stacking and chaining effects, and resource states.
+- `references/invariant-patterns.md` — reusable patterns for mashing, hold-only, idle, safe waiting, pulse scoring, combos, stacking and chaining effects, motion continuity across state changes, and resource states.
