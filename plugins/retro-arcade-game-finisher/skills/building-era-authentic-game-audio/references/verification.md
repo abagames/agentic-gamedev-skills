@@ -59,6 +59,15 @@ assert:
 - Assert shared-noise collisions are resolved.
 - Assert loop starts/releases pair and no tail exceeds the allowed boundary.
 - Assert adaptive layer changes occur only at declared musical/game boundaries.
+- Where a scheduler on the main thread or game loop queues notes ahead on the audio clock, run
+  the music with injected frame stalls longer than its lookahead and assert that every note
+  starts on the step grid and none starts late. A stall longer than the lookahead lets the
+  audio clock pass the next step; then notes start late, or the grid restarts at the current
+  time and the beat shifts. Make the lookahead longer than the longest stall the game
+  produces, skip missed steps on the same grid instead of playing them late or restarting it,
+  and drive visuals tied to the beat from when each note sounds, not from when it was
+  scheduled. Observed case: with 180–330 ms stalls on 8% of frames and 0.12 s of lookahead,
+  25 of 57 notes fell off the grid; with 0.3 s and skipping on the grid, 0 of 55.
 - Where sections follow gameplay boundaries, assert each section change's offset from its
   gameplay boundary stays within the bound set in *Aligning section changes with gameplay*
   ([composition-workflow.md](composition-workflow.md)).
