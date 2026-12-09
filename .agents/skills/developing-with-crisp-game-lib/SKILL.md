@@ -43,7 +43,7 @@ if (box(player.pos, 8).isColliding.rect.red) {
 
 - Read [api.md](references/api.md) whenever exact library behavior matters. Its API enumeration is canonical; do not reconstruct it from memory.
 - Read [examples.md](references/examples.md) only when a complete loop matching the requested control or game pattern would reduce implementation risk.
-- Read [project-setup-and-modes.md](references/project-setup-and-modes.md) for CDN/npm skeletons, version pinning, default input bindings, custom arcade ownership, or this repository's simulator/tester constraints.
+- Read [project-setup-and-modes.md](references/project-setup-and-modes.md) for CDN/npm skeletons, version pinning, default input bindings, custom arcade ownership, or headless-simulator tester constraints.
 
 ## Validation
 
@@ -56,4 +56,4 @@ Check the applicable items in a real browser:
 - audio produces sound after user activation when audio changed;
 - pointer/touch input works when the game claims mobile support.
 
-For this repository's automated harness, also apply the tester contract in [project-setup-and-modes.md](references/project-setup-and-modes.md). Do not impose that contract on unrelated user projects.
+When the project's automated harness runs games through a headless crisp-game-lib simulator, also apply the tester contract in [project-setup-and-modes.md](references/project-setup-and-modes.md). Do not impose that contract on other projects.

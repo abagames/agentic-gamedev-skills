@@ -4,8 +4,8 @@
 
 In Codex CLI, the built-in `image_gen` tool may not write a visible image file under
 `$CODEX_HOME/generated_images`, and the terminal UI may not display the generated
-image. In the observed run, the generated PNG was stored inside the Codex session
-JSONL log as base64 text.
+image. The generated PNG is then still present inside the Codex session JSONL log as
+base64 text.
 
 The relevant event is:
 
@@ -14,32 +14,6 @@ The relevant event is:
 - `payload.result`: base64-encoded PNG bytes
 - `payload.call_id`: image generation call id
 - `payload.revised_prompt`: final prompt used by the image tool
-
-## Observed Example
-
-Session log:
-
-```text
-/home/cs8k/.codex/sessions/2026/06/22/rollout-2026-06-22T09-21-26-019eecb4-185f-7bf3-a356-f188a43fa73d.jsonl
-```
-
-Image generation call id:
-
-```text
-ig_0e06ecc00f9d1ef2016a38801b5cb88191a715c8d67edf5887
-```
-
-Recovered file:
-
-```text
-/home/cs8k/tmp/flip-walker/pelican-from-imagegen.png
-```
-
-Validation:
-
-```text
-PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
-```
 
 ## Recovery Steps
 
@@ -73,8 +47,8 @@ PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
    import json
    from pathlib import Path
 
-   session = Path("/home/cs8k/.codex/sessions/2026/06/22/rollout-2026-06-22T09-21-26-019eecb4-185f-7bf3-a356-f188a43fa73d.jsonl")
-   out = Path("/home/cs8k/tmp/flip-walker/recovered-imagegen.png")
+   session = Path("/path/to/rollout.jsonl")
+   out = Path("<PROJECT_DIR>/assets/source/<stem>.raw.png")
 
    for line in session.read_text().splitlines():
        obj = json.loads(line)
@@ -94,7 +68,7 @@ PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
 4. Validate the recovered file.
 
    ```bash
-   file /home/cs8k/tmp/flip-walker/recovered-imagegen.png
+   file <PROJECT_DIR>/assets/source/<stem>.raw.png
    ```
 
 ## Recovering a Specific Call ID

@@ -25,7 +25,7 @@ Use classic fixed-screen pressure, lane, reflection, defense, transformation, pu
 
 1. Before ideation, shuffle the five reward-conversion values in the reference and assign one to each of five slots without replacement. If the brief constrains economy type, note the override, skip this assignment, and apply all reward-conversion distinctness and selection rules to risk shape instead.
 2. Generate exactly five concepts in the reference's 14-field format, honoring the slot assignments.
-3. Score all five with the reference rubric. For each differentiation score, first perform the mandatory Nearest-Precedent Check, including at least two well-known candidates, the nearest precedent's four-axis signature, matching-axis cap, concrete rule overlap, and recall confidence. Do not use this repository's shipped games as precedents.
+3. Score all five with the reference rubric. For each differentiation score, first perform the mandatory Nearest-Precedent Check, including at least two well-known candidates, the nearest precedent's four-axis signature, matching-axis cap, concrete rule overlap, and recall confidence. Do not use the current project's own games as precedents.
 4. Select the two strongest concepts, favoring low level-design dependency and differentiation. They must differ on reward conversion (or risk shape under an economy override); promote the next-best eligible concept and explain when necessary.
 5. Write both implementation specs using the reference template.
 

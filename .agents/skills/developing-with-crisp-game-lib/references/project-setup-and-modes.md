@@ -110,9 +110,9 @@ Choose one complete contract; mixing them causes score, title, and game-over fai
 
 When library replay is enabled, guard persistence with `isReplaying`, keep custom phases input-deterministic, and prevent a just-pressed input from bleeding through multiple same-frame phase transitions.
 
-## Repository tester contract
+## Headless-simulator tester contract
 
-Apply these only to fixtures exercised by this repository's automated game harness:
+Apply these only to fixtures exercised by an automated harness that runs games in a headless simulator:
 
 - Keep game-specific helper logic inside `update()` when the tester cannot execute top-level helpers.
 - Prefer detectable moving-hazard names such as `obstacles`, `enemies`, or `hazards` when spawn analysis depends on them.

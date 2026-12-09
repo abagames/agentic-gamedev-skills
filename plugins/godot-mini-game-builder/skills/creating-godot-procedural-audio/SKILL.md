@@ -9,7 +9,7 @@ Artifacts and boundaries:
 - If a project directory is known, put the full audio plan in `<PROJECT_DIR>/SOUND_DESIGN.md`.
 - Keep an existing README `Visual And Audio Direction` or `Required sounds` section to a short summary, updated only when direction changes.
 - Implement through a small project-specific module such as `<PROJECT_DIR>/audio_controller.gd`; keep `main.gd` as orchestration.
-- Reuse the template's existing `audio_synth.gd`, or resolve `assets/audio_synth.gd` relative to this loaded skill. Copy only when the helper is missing or materially different.
+- Reuse the project's existing `audio_synth.gd`. Copy `assets/audio_synth.gd`, resolved relative to this loaded skill, only when the project has none. If the project's copy differs from the bundled one, keep the project's copy, which may hold intentional edits, and report the difference.
 - Map unfamiliar project/concept visual tags to the nearest material, geometry, motion, or atmosphere family and record the mapping in `SOUND_DESIGN.md`.
 - Continuous sounds should expose a minimal control surface: `start_<sound>()`, `update_<sound>(params)`, `release_<sound>()`, and `stop_<sound>()`. Headless/no-op handles must preserve the same calls so tests can verify state transitions without playback.
 
