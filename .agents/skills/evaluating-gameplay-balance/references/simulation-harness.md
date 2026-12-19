@@ -137,9 +137,23 @@ Record the exploratory runner's budget in the report: number of seeds, variants,
 
 ### Running policies concurrently
 
-Policies with fully isolated state (separate pages, processes, or engine instances, no shared storage) can run **in parallel only after a calibration run shows that concurrency does not materially change tick/frame counts or timer cadence**. A three-policy comparison over a 90 s observation window can then cost 90 s of wall time instead of 270 s. Record processed ticks/frames and observed slowdown for every run, keep the concurrency level fixed before and after a change, and discard or rerun samples affected by throttling. If policies contend differently or a parallel run diverges from a serial calibration, run them serially.
+Which rule applies depends on what ends a run.
+
+**Fixed ticks, seeded, no wall clock.** Spread the seeds over worker threads or processes; no timing calibration is needed, because load changes only how long the runs take. Nothing may carry over from one run to the next, so each worker holds its own copy of the rules and policies. Collect results in seed order, and confirm once that one worker and several give an identical report; a difference means runs share state or read the clock. A policy whose search budget is set in milliseconds depends on load: give it a budget in nodes or rollouts, or treat it as wall-clock.
+
+**Wall-clock windows or live rendering.** Policies with fully isolated state (separate pages, processes, or engine instances, no shared storage) can run **in parallel only after a calibration run shows that concurrency does not materially change tick/frame counts or timer cadence**. A three-policy comparison over a 90 s observation window can then cost 90 s of wall time instead of 270 s. Record processed ticks/frames and observed slowdown for every run, keep the concurrency level fixed before and after a change, and discard or rerun samples affected by throttling. If policies contend differently or a parallel run diverges from a serial calibration, run them serially.
 
 State isolation is necessary but not sufficient — shared high-score storage, RNG, or audio context correlates samples, while shared CPU/GPU, browser event loops, and background-tab throttling can change how much simulation a wall-clock window contains.
+
+### Measuring without long waits
+
+Reduce the wait, not the evidence:
+
+- When a routine measurement takes over about a minute, profile the rules once before adding seeds. Common causes are strings or arrays rebuilt on every call and every actor scanned for every cell.
+- A speed-up must not change the rules: compare state hashes or per-seed results with the build before it, and require them to be identical.
+- Drop clearly bad candidates on a few seeds, and spend the full seed count on the decision to keep one. A candidate that is merely close on few seeds is undetermined, not bad (*Comparing runs*).
+- Run long measurements in the background and continue with work that cannot affect them; do not edit the files a run is reading. Wait for completion, not for a fixed time.
+- Keep the workers of all simultaneous measurements together within the machine's CPU threads. Measure speed or frame time only with nothing else running.
 
 ## 5. Execution Profiles
 

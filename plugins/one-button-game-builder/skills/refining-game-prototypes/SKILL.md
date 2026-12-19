@@ -119,12 +119,15 @@ Use these to choose among candidates without a reviewer.
 
 1. **Move play toward the core before adding anything.** Prefer changing where an action is
    possible, what a position costs, or what a round starts with over adding an enemy, a meter, or a
-   mode.
+   mode. When play settles in the wrong place (standing still is safe), make the wanted play pay or
+   come naturally; a penalty added for the unwanted play (a gauge that ends the run) leaves the
+   wanted play no more attractive.
 2. **Do not keep what cannot be seen.** A variation whose effect is below what a player can
    perceive either gets a change that makes its effect unmistakable or is removed. Leaving it in
    and raising its numbers is the option to avoid. Prefer removal when the rework would add a rule.
-3. **Keep the reward the player already feels.** When closing an exploit, prefer raising the cost
-   of the exploit over withdrawing a reward that ordinary play enjoys.
+3. **Keep the reward the player already feels.** When closing an exploit that rule 1 cannot answer,
+   prefer raising the cost of the exploit, through what it already risks or forfeits, over
+   withdrawing a reward that ordinary play enjoys.
 4. **Fairness before difficulty.** Fix failures the player could not have prevented before
    adjusting how hard the game is.
 5. **A display must earn its place.** For a display nobody can interpret, first ask whether a
@@ -134,7 +137,10 @@ Use these to choose among candidates without a reviewer.
    comparison of concrete candidates shows that the expected benefit to the intent is too small
    for the cost or risk, or no promising candidate remains. Log the candidates, the comparison,
    and any attempts made; report the finding as unresolved, not fixed. Merely listing a known
-   weakness is not a reason to stop.
+   weakness is not a reason to stop. A comparison alone does not close a structural weakness (the
+   core decision, where the pressure comes from) raised twice, by checks, reviews, or play: build at
+   least one structural change that answers it and keep or revert it on the evidence. A readability
+   fix does not count as that change.
 
 These rules choose among candidate fixes for a finding. They are not features to add: no rule here
 calls for a new mode, bonus round, enemy, indicator, or meter when no finding asks for one.

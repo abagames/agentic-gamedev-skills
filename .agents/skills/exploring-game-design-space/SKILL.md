@@ -38,7 +38,7 @@ Default search budget when unconstrained: 18 root concepts, 6 first-round surviv
 5. **Collapse structural neighbors.** Compare mechanism signatures after stripping theme nouns. Keep one representative per near-duplicate neighborhood unless close variants are intentionally being studied.
 6. **Mutate mechanisms, not cosmetics.** For promising but weak concepts, change a causal relationship, information structure, commitment, topology, or risk/reward coupling. Preserve lineage and state what behavior the mutation is expected to change.
 7. **Repeat selectively.** Re-apply the cheap guards and duplicate pass. Stop when new children mostly map to existing signatures, add rules without new decisions, or fail to change the targeted weakness.
-8. **Return a hypothesis slate.** Present 3–5 structurally distinct concepts. For each, state why it remains in the slate, its strongest structural evidence and provenance, its main risk, one unresolved question, and the smallest prototype or playtest that could resolve it.
+8. **Return a hypothesis slate.** Present 3–5 structurally distinct concepts. For each, state why it remains in the slate, its strongest structural evidence and provenance, the nearest existing game and how the core loop differs (`nearest_game` in the concept record), its main risk, one unresolved question, and the smallest prototype or playtest that could resolve it.
 9. **Place review at the investment boundary.** Before costly testing or prototyping, use [references/human-review.md](references/human-review.md). In an interactive run, request review when it affects the next investment. In unattended or batch work, finish with `status: review_pending`; never invent a response or block completion.
 
 ## Routing and handoff

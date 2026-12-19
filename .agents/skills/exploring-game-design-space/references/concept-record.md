@@ -22,6 +22,14 @@ Use this compact record for root concepts and mutations. YAML, JSON, or a table 
 - `unknowns`: unresolved claims.
 - `status`: `root`, `survives`, `weak`, `hard_reject`, or `duplicate`.
 
+## Final-slate field
+
+Add this to each concept returned in the final slate, not to every root:
+
+- `nearest_game`: the existing game the whole concept is closest to, matched on controls, view, run structure, and core loop rather than theme; what differs in the core loop; and how confident the recall is. Try to defeat the concept's novelty, not defend it.
+
+When the only difference is an added system ("game X with Y added"), record that as the concept's main risk: a small prototype is then likely to play as a weaker copy of X. It is not a `hard_reject` unless the brief demands originality. Recall finds known games only; never report the absence of a match as proof of novelty.
+
 ## Signature axes
 
 Use short categorical values, not promotional prose.
