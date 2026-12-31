@@ -4,7 +4,7 @@ English | [日本語](README.ja.md)
 
 This repository collects agent skills extracted from game-development work and related agentic-workflow research. Each skill lives under `.agents/skills/`, uses `SKILL.md` as its entry point, and may include `references/`, `assets/`, `scripts/`, `tools/`, or `agents/` directories.
 
-The main use case is building mini-games with one-button controls, strong visual feedback, procedural audio, telemetry-guided tuning, and optional pixel-art assets. The collection also covers pre-implementation concept exploration, adversarial concept review, and mechanically diverse portfolio curation. A few adjacent skills support those workflows: skill extraction, workflow refinement from real execution artifacts, and gating or dispatching expensive agent work.
+The main use case is building and refining compact games under any control scheme, with strong visual feedback, procedural audio, telemetry-guided tuning, and optional pixel-art assets. The collection also covers pre-implementation concept exploration, adversarial concept review, and mechanically diverse portfolio curation. A few adjacent skills support those workflows: skill extraction, workflow refinement from real execution artifacts, and gating or dispatching expensive agent work.
 
 Games built with these skills live in [agentic-gamedev-games](https://github.com/abagames/agentic-gamedev-games).
 
@@ -20,8 +20,8 @@ Seven repository-hosted plugins package the skills for Codex and Claude Code. Th
 
 | Plugin | Skills |
 | --- | ---: |
-| [Game Concept Workbench](plugins/game-concept-workbench/README.md) | 3 |
-| [One-Button Game Builder](plugins/one-button-game-builder/README.md) | 9 |
+| [Game Concept Workbench](plugins/game-concept-workbench/README.md) | 5 |
+| [Game Prototype Refiner](plugins/game-prototype-refiner/README.md) | 7 |
 | [Gameplay Verification & Debugging Toolkit](plugins/gameplay-debugging-toolkit/README.md) | 5 |
 | [Retro Arcade Game Finisher](plugins/retro-arcade-game-finisher/README.md) | 5 |
 | [Godot Mini-Game Builder](plugins/godot-mini-game-builder/README.md) | 4 |

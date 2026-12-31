@@ -11,13 +11,13 @@
     {
       "name": "game-concept-workbench",
       "source": "./plugins/game-concept-workbench",
-      "description": "Explore, adversarially test, and curate game concepts before material implementation investment.",
+      "description": "Explore, adversarially test, and curate game concepts, then define compact rules before material implementation investment.",
       "strict": true
     },
     {
-      "name": "one-button-game-builder",
-      "source": "./plugins/one-button-game-builder",
-      "description": "Design and improve compact one-button games from mechanic through gameplay validation.",
+      "name": "game-prototype-refiner",
+      "source": "./plugins/game-prototype-refiner",
+      "description": "Refine playable game prototypes under any control scheme: gameplay invariants, balance, visuals, game feel, and legibility.",
       "strict": true
     },
     {
@@ -29,7 +29,7 @@
     {
       "name": "retro-arcade-game-finisher",
       "source": "./plugins/retro-arcade-game-finisher",
-      "description": "Develop 1978–1985 arcade concepts and finish playable games with rounds, scoring, pixel assets, and era-authentic procedural audio.",
+      "description": "Develop 1978–1985 arcade concepts and finish playable games with rounds, scoring, pixel assets, and procedural audio; the sound-event workflow also suits games in other styles.",
       "strict": true
     },
     {
@@ -50,5 +50,8 @@
       "description": "Extract reusable agent skills, refine workflows from execution evidence, recover specifications, and validate agent evaluation methods.",
       "strict": true
     }
-  ]
+  ],
+  "renames": {
+    "one-button-game-builder": "game-prototype-refiner"
+  }
 }

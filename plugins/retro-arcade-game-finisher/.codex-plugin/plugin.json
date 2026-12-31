@@ -1,7 +1,7 @@
 {
   "name": "retro-arcade-game-finisher",
-  "version": "0.1.6",
-  "description": "Develop 1978–1985 arcade concepts and finish playable games with rounds, scoring, pixel assets, and era-authentic procedural audio.",
+  "version": "0.1.7",
+  "description": "Develop 1978–1985 arcade concepts and finish playable games with rounds, scoring, pixel assets, and procedural audio; the sound-event workflow also suits games in other styles.",
   "author": {
     "name": "abagames",
     "url": "https://github.com/abagames"
@@ -17,7 +17,7 @@
   "interface": {
     "displayName": "Retro Arcade Game Finisher",
     "shortDescription": "Finish arcade games with rounds, pixels, and retro sound.",
-    "longDescription": "Develop 1978–1985 arcade concepts and finish playable games with rounds, scoring, pixel assets, and era-authentic procedural audio.",
+    "longDescription": "Develop 1978–1985 arcade concepts and finish playable games with rounds, scoring, pixel assets, and procedural audio; the sound-event workflow also suits games in other styles.",
     "developerName": "abagames",
     "category": "Developer Tools",
     "capabilities": [

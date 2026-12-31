@@ -10,7 +10,7 @@ import unittest
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools/plugin-bundles"))
 from plugin_bundles import BundleError, artifact_inventory
-from published import CATALOGS, LINEUP, published
+from published import CATALOGS, LINEUP, RENAMES, published
 
 
 class PublishedTests(unittest.TestCase):
@@ -142,6 +142,15 @@ class PublishedTests(unittest.TestCase):
         (self.plugin / "escape").symlink_to(outside)
         self.reject()
 
+    def test_renames_lead_to_published_plugins_and_reach_the_claude_catalog(self):
+        self.assertFalse(set(RENAMES) & set(LINEUP))
+        for target in RENAMES.values():
+            while target in RENAMES:
+                target = RENAMES[target]
+            self.assertIn(target, LINEUP)
+        catalog = json.loads((self.repo / ".claude-plugin/marketplace.json").read_text())
+        self.assertEqual(catalog["renames"], RENAMES)
+
     def test_changed_canonical_inputs_require_regeneration(self):
         for relative in (".agents/skills/fixture-skill/SKILL.md", "LICENSE"):
             path = self.repo / relative
@@ -150,7 +159,7 @@ class PublishedTests(unittest.TestCase):
             published(self.repo, write=True)
         path = self.repo / "plugin-bundles" / f"{LINEUP[0]}.json"
         data = json.loads(path.read_text())
-        data["version"] = "0.2.0"
+        data["version"] = "999.0.0"  # never a real version
         path.write_text(json.dumps(data))
         self.reject()
         published(self.repo, write=True)

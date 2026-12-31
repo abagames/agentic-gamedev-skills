@@ -2,8 +2,8 @@
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "game-concept-workbench",
   "displayName": "Game Concept Workbench",
-  "version": "0.1.2",
-  "description": "Explore, adversarially test, and curate game concepts before material implementation investment.",
+  "version": "0.2.0",
+  "description": "Explore, adversarially test, and curate game concepts, then define compact rules before material implementation investment.",
   "author": {
     "name": "abagames",
     "url": "https://github.com/abagames"
@@ -16,7 +16,8 @@
     "game-design",
     "concept-exploration",
     "stress-testing",
-    "portfolio"
+    "portfolio",
+    "rules-design"
   ],
   "repository": "https://github.com/abagames/agentic-gamedev-skills"
 }

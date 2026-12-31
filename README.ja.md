@@ -4,7 +4,7 @@
 
 このリポジトリは、ゲーム開発と agentic workflow の研究から抽出した agent skill 集である。各 skill は `.agents/skills/` 以下に置き、`SKILL.md` を入口とする。必要に応じて `references/`、`assets/`、`scripts/`、`tools/`、`agents/` を含む。
 
-主な用途は、ミニゲームの制作である。一ボタン操作、強い視覚フィードバック、手続き型音声、テレメトリによる調整、任意のピクセルアート素材生成を扱う。実装前の concept exploration、敵対的な concept review、mechanism の多様性を保つ portfolio curation も扱う。補助的に、skill 抽出、実行成果物からの workflow 改善、高コストな agent 作業のゲートとディスパッチも扱う。
+主な用途は、操作方式を問わない小規模なゲームの制作と改良である。強い視覚フィードバック、手続き型音声、テレメトリによる調整、任意のピクセルアート素材生成を扱う。実装前の concept exploration、敵対的な concept review、mechanism の多様性を保つ portfolio curation も扱う。補助的に、skill 抽出、実行成果物からの workflow 改善、高コストな agent 作業のゲートとディスパッチも扱う。
 
 これらの skill を使って制作したゲームは [agentic-gamedev-games](https://github.com/abagames/agentic-gamedev-games) にある。
 
@@ -20,8 +20,8 @@ Codex と Claude Code 向けに、7つのリポジトリ配布プラグインを
 
 | Plugin | Skills |
 | --- | ---: |
-| [Game Concept Workbench](plugins/game-concept-workbench/README.md) | 3 |
-| [One-Button Game Builder](plugins/one-button-game-builder/README.md) | 9 |
+| [Game Concept Workbench](plugins/game-concept-workbench/README.md) | 5 |
+| [Game Prototype Refiner](plugins/game-prototype-refiner/README.md) | 7 |
 | [Gameplay Verification & Debugging Toolkit](plugins/gameplay-debugging-toolkit/README.md) | 5 |
 | [Retro Arcade Game Finisher](plugins/retro-arcade-game-finisher/README.md) | 5 |
 | [Godot Mini-Game Builder](plugins/godot-mini-game-builder/README.md) | 4 |

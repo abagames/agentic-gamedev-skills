@@ -1,13 +1,11 @@
-# One-Button Game Builder
+# Game Prototype Refiner
 
-Design and improve compact one-button games from mechanic through gameplay validation.
+Refine playable game prototypes under any control scheme: gameplay invariants, balance, visuals, game feel, and legibility.
 
-Version: 0.1.11 · Targets: Codex and Claude Code · Publisher: abagames
+Version: 0.2.0 · Targets: Codex and Claude Code · Publisher: abagames
 
 ## Included skills
 
-- [designing-minimal-game-rules](skills/designing-minimal-game-rules/SKILL.md)
-- [designing-mini-games](skills/designing-mini-games/SKILL.md)
 - [implementing-gameplay-invariants](skills/implementing-gameplay-invariants/SKILL.md)
 - [directing-game-visuals](skills/directing-game-visuals/SKILL.md)
 - [maximizing-game-feel](skills/maximizing-game-feel/SKILL.md)

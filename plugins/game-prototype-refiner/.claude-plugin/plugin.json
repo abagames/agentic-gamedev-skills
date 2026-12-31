@@ -1,9 +1,9 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
-  "name": "one-button-game-builder",
-  "displayName": "One-Button Game Builder",
-  "version": "0.1.11",
-  "description": "Design and improve compact one-button games from mechanic through gameplay validation.",
+  "name": "game-prototype-refiner",
+  "displayName": "Game Prototype Refiner",
+  "version": "0.2.0",
+  "description": "Refine playable game prototypes under any control scheme: gameplay invariants, balance, visuals, game feel, and legibility.",
   "author": {
     "name": "abagames",
     "url": "https://github.com/abagames"
@@ -13,9 +13,10 @@
   ],
   "license": "MIT",
   "keywords": [
-    "one-button",
-    "mini-game",
-    "game-design",
+    "game-prototype",
+    "refinement",
+    "game-balance",
+    "game-feel",
     "legibility",
     "playtesting"
   ],

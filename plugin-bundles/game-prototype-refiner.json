@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "slug": "one-button-game-builder",
-  "version": "0.1.11",
-  "description": "Design and improve compact one-button games from mechanic through gameplay validation.",
+  "slug": "game-prototype-refiner",
+  "version": "0.2.0",
+  "description": "Refine playable game prototypes under any control scheme: gameplay invariants, balance, visuals, game feel, and legibility.",
   "author": {
     "name": "abagames",
     "url": "https://github.com/abagames"
@@ -10,15 +10,14 @@
   "repository": "https://github.com/abagames/agentic-gamedev-skills",
   "license": "MIT",
   "keywords": [
-    "one-button",
-    "mini-game",
-    "game-design",
+    "game-prototype",
+    "refinement",
+    "game-balance",
+    "game-feel",
     "legibility",
     "playtesting"
   ],
   "skills": [
-    "designing-minimal-game-rules",
-    "designing-mini-games",
     "implementing-gameplay-invariants",
     "directing-game-visuals",
     "maximizing-game-feel",
@@ -29,17 +28,17 @@
   ],
   "targets": {
     "codex": {
-      "displayName": "One-Button Game Builder",
-      "shortDescription": "Build compact one-button games from rules through validation.",
+      "displayName": "Game Prototype Refiner",
+      "shortDescription": "Refine playable prototypes from structure to game feel.",
       "category": "Developer Tools",
       "defaultPrompts": [
-        "Design a 30-second one-button game with anti-idle invariants.",
-        "Audit this prototype's input, scoring, and failure conditions.",
+        "Refine this playable prototype through structure, difficulty, and presentation.",
+        "Check whether idle, spam, or other simple play beats skilled play in this game.",
         "Check blind whether this prototype's goal reads without HUD text."
       ]
     },
     "claude": {
-      "displayName": "One-Button Game Builder"
+      "displayName": "Game Prototype Refiner"
     }
   },
   "requirements": [

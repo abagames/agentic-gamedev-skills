@@ -1,8 +1,8 @@
 # Retro Arcade Game Finisher
 
-Develop 1978–1985 arcade concepts and finish playable games with rounds, scoring, pixel assets, and era-authentic procedural audio.
+Develop 1978–1985 arcade concepts and finish playable games with rounds, scoring, pixel assets, and procedural audio; the sound-event workflow also suits games in other styles.
 
-Version: 0.1.6 · Targets: Codex and Claude Code · Publisher: abagames
+Version: 0.1.7 · Targets: Codex and Claude Code · Publisher: abagames
 
 ## Included skills
 

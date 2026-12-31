@@ -15,9 +15,11 @@ from plugin_bundles import (BundleError, artifact_inventory, dump_json, read_jso
 MARKETPLACE = "agentic-gamedev-skills"
 DISPLAY_NAME = "Agentic Game Development Skills"
 # Publication order and identities are deliberate; membership/metadata live in compositions.
-LINEUP = ("game-concept-workbench", "one-button-game-builder", "gameplay-debugging-toolkit",
+LINEUP = ("game-concept-workbench", "game-prototype-refiner", "gameplay-debugging-toolkit",
           "retro-arcade-game-finisher", "godot-mini-game-builder",
           "web-mini-game-kit", "agent-workflow-engineering")
+# Former plugin names; Claude Code moves the enabled setting to the new name. Keep old entries.
+RENAMES = {"one-button-game-builder": "game-prototype-refiner"}
 CATALOGS = (".agents/plugins/marketplace.json", ".agents/plugins/api_marketplace.json",
             ".claude-plugin/marketplace.json")
 
@@ -72,6 +74,7 @@ def catalogs(data: list[dict]) -> dict[str, dict]:
         "metadata": {"description": "Game development and agent workflow skills by abagames."},
         "plugins": [{"name": item["slug"], "source": f"./plugins/{item['slug']}",
                      "description": item["description"], "strict": True} for item in data],
+        "renames": RENAMES,
     }
     # Versions belong in plugin manifests only; the drift gate checks both against composition.
     return dict(zip(CATALOGS, (codex, api, claude)))

@@ -35,7 +35,7 @@ Each catalog exposes these seven plugin identities:
 
 ```text
 game-concept-workbench
-one-button-game-builder
+game-prototype-refiner
 gameplay-debugging-toolkit
 retro-arcade-game-finisher
 godot-mini-game-builder
@@ -70,6 +70,10 @@ Use disposable configuration directories for marketplace add/list/install or rem
 The composition `version` is the version emitted into both plugin manifests. Before changing a published payload, bump that version in its composition, regenerate the tracked root, and run the validation commands above. A commit with an unchanged version should not alter the generated payload of an already published plugin.
 
 For a user-facing update, push the reviewed version bump and regenerated catalogs/roots. Claude Code users refresh their marketplace and update the installed plugin through its documented marketplace workflow. Codex users refresh or reinstall through their configured marketplace according to their current host version and policy.
+
+To rename a plugin, change its composition file name and `slug`, update `LINEUP`, and add the former name to `RENAMES` in `tools/plugin-bundles/published.py`; then delete the former `plugins/<old-name>/` root and regenerate. The Claude catalog carries that map as `renames`, so Claude Code moves the enabled setting to the new name; if `claude plugin list` still shows only the former plugin, install the new one. The Codex catalogs have no such map: Codex users remove the former plugin and install the new one. The map moves only the plugin itself: when skills also move to another plugin, tell users to install that plugin too.
+
+`one-button-game-builder` became `game-prototype-refiner` in 0.2.0, and its `designing-mini-games` and `designing-minimal-game-rules` skills moved to `game-concept-workbench` 0.2.0.
 
 ## Publication boundary
 

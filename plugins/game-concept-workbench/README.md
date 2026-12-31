@@ -1,14 +1,16 @@
 # Game Concept Workbench
 
-Explore, adversarially test, and curate game concepts before material implementation investment.
+Explore, adversarially test, and curate game concepts, then define compact rules before material implementation investment.
 
-Version: 0.1.2 · Targets: Codex and Claude Code · Publisher: abagames
+Version: 0.2.0 · Targets: Codex and Claude Code · Publisher: abagames
 
 ## Included skills
 
 - [exploring-game-design-space](skills/exploring-game-design-space/SKILL.md)
 - [stress-testing-game-concepts](skills/stress-testing-game-concepts/SKILL.md)
 - [curating-game-concept-portfolio](skills/curating-game-concept-portfolio/SKILL.md)
+- [designing-mini-games](skills/designing-mini-games/SKILL.md)
+- [designing-minimal-game-rules](skills/designing-minimal-game-rules/SKILL.md)
 
 Each skill directory includes its supporting references, scripts, and assets.
 

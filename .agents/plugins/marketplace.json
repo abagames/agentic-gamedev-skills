@@ -17,10 +17,10 @@
       "category": "Developer Tools"
     },
     {
-      "name": "one-button-game-builder",
+      "name": "game-prototype-refiner",
       "source": {
         "source": "local",
-        "path": "./plugins/one-button-game-builder"
+        "path": "./plugins/game-prototype-refiner"
       },
       "policy": {
         "installation": "AVAILABLE",

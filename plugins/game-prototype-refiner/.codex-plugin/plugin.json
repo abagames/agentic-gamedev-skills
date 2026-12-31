@@ -1,0 +1,36 @@
+{
+  "name": "game-prototype-refiner",
+  "version": "0.2.0",
+  "description": "Refine playable game prototypes under any control scheme: gameplay invariants, balance, visuals, game feel, and legibility.",
+  "author": {
+    "name": "abagames",
+    "url": "https://github.com/abagames"
+  },
+  "license": "MIT",
+  "keywords": [
+    "game-prototype",
+    "refinement",
+    "game-balance",
+    "game-feel",
+    "legibility",
+    "playtesting"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Game Prototype Refiner",
+    "shortDescription": "Refine playable prototypes from structure to game feel.",
+    "longDescription": "Refine playable game prototypes under any control scheme: gameplay invariants, balance, visuals, game feel, and legibility.",
+    "developerName": "abagames",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Refine this playable prototype through structure, difficulty, and presentation.",
+      "Check whether idle, spam, or other simple play beats skilled play in this game.",
+      "Check blind whether this prototype's goal reads without HUD text."
+    ]
+  },
+  "repository": "https://github.com/abagames/agentic-gamedev-skills"
+}
